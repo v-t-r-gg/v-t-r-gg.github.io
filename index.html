@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trevor Reece Vorhees | Resume &amp; Portfolio</title>
+<!-- Favicon placeholder - add your favicon.ico or svg in repo root -->
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+:root {
+--bg: #1a1a1a;
+--section-bg: #0f0f0f;
+--card: #1f1f1f;
+--accent: #6b7280;
+--accent-light: #9ca3af;
+}
+body {
+font-family: 'Inter', system-ui, -apple-system, sans-serif;
+background-color: var(--bg);
+color: #e5e5e5;
+}
+.heading-font {
+font-family: 'Playfair Display', Georgia, ui-serif, serif;
+font-weight: 700;
+letter-spacing: -0.02em;
+}
+.section-title {
+text-align: center;
+font-family: 'Playfair Display', Georgia, ui-serif, serif;
+font-weight: 700;
+}
+.typing-cursor {
+display: inline-block;
+width: 2.5px;
+height: 1.1em;
+background: var(--accent-light);
+margin-left: 2px;
+animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.warm-accent { color: #a1a1aa; }
+.section-divider { border-color: #27272a; }
+.minimal-text { color: #a1a1aa; }
+.project-item {
+border-bottom: 1px dashed #27272a;
+}
+.project-item:last-child {
+border-bottom: none;
+}
+.card {
+transition: transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1),
+                box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1),
+                border-color 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+border: 1px solid #27272a;
+background-color: var(--card);
+}
+.card:hover {
+transform: translateY(-3px);
+box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15), 0 8px 10px -6px rgb(0 0 0 / 0.15);
+border-color: #3f3f46;
+}
+.skill-pill {
+background-color: #27272a;
+color: #e5e5e5;
+border: 1px solid #3f3f46;
+transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+.skill-pill:hover {
+background-color: #3f3f46;
+color: #f4f4f5;
+border-color: #6b7280;
+transform: translateY(-1px);
+}
+</style>
+</head>
+<body class="bg-[#1a1a1a] text-[#e5e5e5]">
+<!-- Header -->
+<nav class="sticky top-0 z-50 bg-[#0f0f0f]/95 backdrop-blur-lg border-b border-[#27272a]">
+<div class="w-full px-6">
+<div class="flex items-center justify-between h-14">
+<span class="font-semibold tracking-tight text-lg">Trevor Vorhees</span>
+<div class="flex items-center gap-x-5 text-[#a1a1aa]">
+<a href="https://github.com/v-t-r-gg" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" class="hover:text-[#9ca3af] transition-colors">
+<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+</a>
+<a href="https://www.linkedin.com/in/trevor-vorhees-81a22337a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" class="hover:text-[#9ca3af] transition-colors">
+<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+</a>
+<a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile" class="hover:text-[#9ca3af] transition-colors">
+<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.849.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.667.072 4.947.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.76 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+</a>
+<a href="mailto:trevorvorhees@gmail.com" aria-label="Email Trevor" class="hover:text-[#9ca3af] transition-colors">
+<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2.009 2.009 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+</svg>
+</a>
+</div>
+</div>
+</div>
+</nav>
+<!-- Hero -->
+<header class="max-w-4xl mx-auto px-6 pt-14 pb-10 text-center">
+<h1 class="text-6xl md:text-7xl font-bold tracking-tighter heading-font mb-3">
+    Trevor Reece Vorhees
+</h1>
+<div class="text-2xl md:text-3xl text-[#a1a1aa] mb-7 h-9">
+<span id="typing-text"></span><span class="typing-cursor"></span>
+</div>
+<div class="max-w-2xl mx-auto text-[#a1a1aa] text-[15px] leading-relaxed space-y-3.5">
+<p>I’m Trevor. I used to drive semi trucks.</p>
+<p>I currently work as a Production Control and Logistics Supervisor. I utilize Plex ERP, SQL, and build complex Excel tools for MRP, logistics, and inventory management.</p>
+<p>Outside of my 9-5 I am permanently online and do multimedia work and various recreational programming projects. I'm heavily interested in decentralized systems and AI/ML, particularly local integration, along with blockchain tech and web3.</p>
+</div>
+</header>
+<!-- Projects -->
+<section id="projects" class="py-12 border-t section-divider bg-[#0f0f0f]">
+<div class="max-w-4xl mx-auto px-6">
+<h2 class="section-title text-3xl mb-10">Projects</h2>
+<div class="space-y-10">
+<!-- tbone.zone -->
+<div class="project-item pb-8">
+<div class="mb-1 text-center">
+<span class="font-semibold text-xl">tbone.zone</span>
+</div>
+<div class="text-center mb-1">
+<a href="https://www.tbone.zone" target="_blank" rel="noopener noreferrer" class="text-sm warm-accent hover:underline">www.tbone.zone</a>
+</div>
+<div class="text-center">
+<span class="text-sm text-[#a1a1aa]">Personal website, media hub &amp; custom radio player</span>
+</div>
+<p class="mt-3 minimal-text text-sm text-left">
+          Art project, media/content hub, and portfolio website built as a custom web radio experience featuring live audio streaming,
+          real-time song history, live listener tracking, and an interactive community guestbook. Developed a responsive, JavaScript-driven
+          frontend with dynamic content loading and immersive UI/UX. Integrated backend services for audio delivery, persistent data,
+          and real-time updates. Live since 2025 as a personal art project.
+</p>
+<div class="mt-3 flex flex-wrap justify-center gap-2">
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">JavaScript</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">HTML</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">CSS</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Tailwind CSS</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Node.js</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">PostgreSQL</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">WebSockets</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">AzuraCast</span>
+</div>
+</div>
+<!-- Rowva -->
+<div class="project-item pb-8">
+<div class="mb-1 text-center">
+<span class="font-semibold text-xl">Rowva</span>
+</div>
+<div class="text-center mb-1">
+<span class="text-sm warm-accent">Local-first Relational Spreadsheet CRM</span>
+</div>
+<p class="mt-3 minimal-text text-sm text-left">
+          Building a local-first relational spreadsheet and lightweight CRM desktop application.
+          Developed with Rust and Tauri for native performance and strong privacy guarantees. Features include
+          dynamic schemas, editable data grids, incremental computation, and offline-first functionality.
+          Designed as a user-controlled alternative to cloud-based spreadsheet and CRM tools, with a focus on
+          data sovereignty, extensibility, and performance on local hardware.
+</p>
+<div class="mt-3 flex flex-wrap justify-center gap-2">
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Rust</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Tauri</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Local-first Architecture</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Desktop Development</span>
+</div>
+</div>
+<!-- Homelab -->
+<div class="project-item pb-8">
+<div class="mb-1 text-center">
+<span class="font-semibold text-xl">Personal Homelab &amp; Self-Hosting Infrastructure</span>
+</div>
+<div class="text-center mb-1">
+<span class="text-sm warm-accent">Home server &amp; networking infrastructure</span>
+</div>
+<p class="mt-3 minimal-text text-sm text-left">
+  Built and maintain a self-hosted infrastructure environment focused on privacy and reliability.
+  Runs Dockerized services, file sharing, and DB on a home server while
+  managing networking and remote access. Also operates a local multi-GPU AI workstation for development and
+  experimentation.
+</p>
+<div class="mt-3 flex flex-wrap justify-center gap-2">
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Docker</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Linux</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Samba</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Networking</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Self-hosting</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Local AI</span>
+</div>
+</div>
+<!-- t-bone t-bot -->
+<div class="project-item pb-8">
+<div class="mb-1 text-center">
+<span class="font-semibold text-xl">t-bone t-bot</span>
+</div>
+<div class="text-center mb-1">
+<a href="https://github.com/v-t-r-gg/discord-icecast-bot" target="_blank" rel="noopener noreferrer" class="text-sm warm-accent hover:underline">github.com/v-t-r-gg/discord-icecast-bot</a>
+</div>
+<div class="text-center">
+<span class="text-sm text-[#a1a1aa]">Python Discord music streaming bot</span>
+</div>
+<p class="mt-3 minimal-text text-sm text-left">
+          Built a Python-based Discord bot using discord.py that streams live audio from an Icecast/audio server directly into voice channels
+          while providing real-time song metadata and lyrics. Integrated the MusicBrainz and Genius APIs to fetch and display current track
+          information, album details, and lyrics on demand. Implemented command-driven controls with paginated song history and async HTTP handling.
+</p>
+<div class="mt-3 flex flex-wrap justify-center gap-2">
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Python</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">discord.py</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">aiohttp</span>
+</div>
+</div>
+<!-- Trailer Cuber -->
+<div class="project-item pb-8">
+<div class="mb-1 text-center">
+<span class="font-semibold text-xl">Trailer Cuber</span>
+</div>
+<div class="text-center mb-1">
+<span class="text-sm warm-accent">Private Project</span>
+</div>
+<div class="text-center">
+<span class="text-sm text-[#a1a1aa]">VBA Excel logistics optimization tool</span>
+</div>
+<p class="mt-3 minimal-text text-sm text-left">
+          Developed a VBA-powered container packing optimizer using a custom heuristic algorithm to solve complex 3D bin-packing problems
+          for logistics and shipping. Built an Excel-based tool that processes item data and generates optimal packing arrangements based on
+          customer deadlines, improving container utilization and operational efficiency.
+</p>
+<div class="mt-3 flex flex-wrap justify-center gap-2">
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">VBA</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Microsoft Excel</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">UserForms</span>
+<span class="px-3 py-1 text-xs rounded bg-[#27272a] text-[#e5e5e5]">Heuristic Algorithms</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills -->
+<section id="skills" class="py-12 border-t section-divider bg-[#0f0f0f]">
+<div class="max-w-7xl mx-auto px-6">
+<h2 class="section-title text-3xl mb-9">Skills</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+<!-- Languages -->
+<div class="card rounded-3xl p-7">
+<h3 class="font-semibold mb-4 text-sm tracking-wider text-center">LANGUAGES</h3>
+<div class="flex flex-wrap justify-center gap-2">
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">JavaScript</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">TypeScript</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Python</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Rust</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">VBA</span>
+</div>
+</div>
+<!-- Databases -->
+<div class="card rounded-3xl p-7">
+<h3 class="font-semibold mb-4 text-sm tracking-wider text-center">DATABASES</h3>
+<div class="flex flex-wrap justify-center gap-2">
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">PostgreSQL</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">MySQL</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">SQL</span>
+</div>
+</div>
+<!-- Frontend & Desktop -->
+<div class="card rounded-3xl p-7">
+<h3 class="font-semibold mb-4 text-sm tracking-wider text-center">FRONTEND &amp; DESKTOP</h3>
+<div class="flex flex-wrap justify-center gap-2">
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">React</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">TypeScript</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Tailwind CSS</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Tauri</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Vite</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">State Management</span>
+</div>
+</div>
+<!-- Backend & APIs -->
+<div class="card rounded-3xl p-7">
+<h3 class="font-semibold mb-4 text-sm tracking-wider text-center">BACKEND &amp; APIs</h3>
+<div class="flex flex-wrap justify-center gap-2">
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Node.js</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">REST API Development</span>
+</div>
+</div>
+<!-- DevOps & Infrastructure -->
+<div class="card rounded-3xl p-7">
+<h3 class="font-semibold mb-4 text-sm tracking-wider text-center">DEVOPS &amp; INFRASTRUCTURE</h3>
+<div class="flex flex-wrap justify-center gap-2">
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Docker</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Linux</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Git &amp; GitHub Actions</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Self-hosting</span>
+</div>
+</div>
+<!-- Testing -->
+<div class="card rounded-3xl p-7">
+<h3 class="font-semibold mb-4 text-sm tracking-wider text-center">TESTING</h3>
+<div class="flex flex-wrap justify-center gap-2">
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Jest</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Vitest</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">PyTest</span>
+</div>
+</div>
+<!-- Professional Strengths -->
+<div class="card rounded-3xl p-7 md:col-span-2 lg:col-span-3">
+<h3 class="font-semibold mb-4 text-sm tracking-wider text-center">PROFESSIONAL STRENGTHS</h3>
+<div class="flex flex-wrap justify-center gap-2">
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Problem Solving &amp; Debugging</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Operational Effectiveness</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">KPI Management</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Process Improvement</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Project Execution</span>
+<span class="skill-pill px-4 py-1.5 text-sm rounded-2xl">Leadership &amp; Mentorship</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Credentials -->
+<section id="credentials" class="py-12 border-t section-divider bg-[#0f0f0f]">
+<div class="max-w-7xl mx-auto px-6">
+<h2 class="section-title text-3xl mb-9">Credentials</h2>
+<div class="grid md:grid-cols-12 gap-x-8 items-start">
+<!-- Education (LEFT) -->
+<div class="md:col-span-5 pt-2">
+<div class="text-xs tracking-[1.5px] font-semibold text-[#6b7280] mb-4">EDUCATION</div>
+<div class="mb-8">
+<div class="font-semibold text-lg">Associate of Applied Science</div>
+<div class="minimal-text text-sm">Ivy Tech Community College • 2022</div>
+</div>
+<div>
+<div class="font-semibold text-lg">Bachelor of Science in Computer Science</div>
+<div class="minimal-text text-sm">University of the People • Currently Enrolled</div>
+<div class="text-xs minimal-text mt-1">Focus: AI/ML, Software Development, Data Systems</div>
+</div>
+</div>
+<!-- Certifications Card (RIGHT) -->
+<div class="md:col-span-7">
+<div class="card rounded-3xl p-5">
+<div class="text-xs tracking-[1.5px] font-semibold text-[#6b7280] mb-3">CERTIFICATIONS</div>
+<div class="flex flex-wrap gap-x-8 gap-y-2 text-sm mb-4">
+<div>
+<div class="font-medium">Class A Commercial Driver’s License</div>
+<div class="minimal-text text-xs">Hazmat + Tanker • Clean Record • Current</div>
+</div>
+<div>
+<div class="font-medium">DOT Medical Certification</div>
+<div class="minimal-text text-xs">Current</div>
+</div>
+</div>
+<div class="pt-4 border-t border-[#27272a]">
+<div class="text-xs tracking-[1.5px] font-semibold text-[#6b7280] mb-3">TECHNICAL CERTIFICATIONS</div>
+<div class="flex flex-wrap gap-2">
+<span class="skill-pill px-3 py-1 text-xs rounded-2xl">Responsive Web Design</span>
+<span class="skill-pill px-3 py-1 text-xs rounded-2xl">JavaScript</span>
+<span class="skill-pill px-3 py-1 text-xs rounded-2xl">Front-End Development Libraries</span>
+<span class="skill-pill px-3 py-1 text-xs rounded-2xl">Python</span>
+<span class="skill-pill px-3 py-1 text-xs rounded-2xl">Relational Databases</span>
+<span class="skill-pill px-3 py-1 text-xs rounded-2xl">Back-End Development &amp; APIs</span>
+<span class="skill-pill px-3 py-1 text-xs rounded-2xl">Full-Stack Developer Curriculum</span>
+</div>
+</div>
+<div class="pt-4 mt-4 border-t border-[#27272a]">
+<div class="text-xs tracking-[1.5px] font-semibold text-[#6b7280] mb-2">CLOUD DIGITAL BADGES</div>
+<div class="flex flex-wrap gap-x-6 text-sm">
+<div>Microsoft Azure Fundamentals <span class="text-[10px] text-[#6b7280]">(Microsoft Learn)</span></div>
+<div>AWS Cloud Practitioner Essentials <span class="text-[10px] text-[#6b7280]">(AWS Skill Builder)</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience -->
+<section id="background" class="py-12 border-t section-divider bg-[#0f0f0f]">
+<div class="max-w-7xl mx-auto px-6">
+<h2 class="section-title text-3xl mb-9">Experience</h2>
+<div class="max-w-5xl mx-auto space-y-10">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-3">
+<div class="md:col-span-4">
+<div class="font-semibold text-lg">Inteva Products</div>
+<div class="font-semibold mt-0.5">Production Control and Logistics Supervisor</div>
+<div class="text-sm minimal-text mt-0.5">2025 – Present</div>
+</div>
+<div class="md:col-span-8">
+<p class="minimal-text text-sm leading-relaxed">
+Work with Plex ERP for production planning and logistics coordination.
+Build and maintain complex Excel tools for MRP, inventory management, and operational workflows.
+Use SQL for reporting and data analysis. Focus on improving processes and connecting operations with systems tools.
+</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-3 pt-6 border-t border-dotted border-[#27272a]">
+<div class="md:col-span-4">
+<div class="font-semibold">G&amp;G Oil Company</div>
+<div class="font-semibold mt-0.5">CDL-A Tractor Tanker / Trailer Driver</div>
+<div class="text-sm minimal-text mt-0.5">2022 – 2025</div>
+</div>
+<div class="md:col-span-8">
+<p class="minimal-text text-sm leading-relaxed">
+Handled hazardous materials transport with zero incidents.
+Assisted with weekly routing based on customer needs and managed complex Excel sheets to track inventory and operational data.
+Focused on reliability while working under strict safety and compliance requirements.
+</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-3 pt-6 border-t border-dotted border-[#27272a]">
+<div class="md:col-span-4">
+<div class="font-semibold">PepsiCo</div>
+<div class="font-semibold mt-0.5">CDL-A Tractor Trailer Driver</div>
+<div class="text-sm minimal-text mt-0.5">2019 – 2022</div>
+</div>
+<div class="md:col-span-8">
+<p class="minimal-text text-sm leading-relaxed">
+Managed high-volume distribution center deliveries under tight deadlines. Mentored new drivers and contributed to process improvements in a fast-paced logistics setting.
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact / Resume CTA -->
+<section class="py-14 border-t section-divider bg-[#0f0f0f] text-center">
+<div class="max-w-7xl mx-auto px-6">
+<p class="minimal-text mb-4">Muncie, Indiana • Open to opportunities</p>
+<a href="Trevor_Reece_Vorhees_Resume.pdf" download
+   class="inline-flex items-center px-7 py-3 bg-[#27272a] hover:bg-[#3f3f46] text-[#e5e5e5] text-sm font-medium rounded-2xl transition-colors border border-[#3f3f46]">
+  Download Resume (PDF)
+</a>
+</div>
+</section>
+<footer class="border-t border-[#27272a] py-7 text-center text-xs minimal-text">
+© <span id="year"></span> Trevor Reece Vorhees
+</footer>
+<script>
+function initTypingAnimation() {
+  const el = document.getElementById('typing-text');
+  if (!el) return;
+
+  const phrases = ["Builder", "Generalist", "Mover", "Professional"];
+  let i = 0;
+  let j = 0;
+  let deleting = false;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    el.textContent = phrases[0];
+    return;
+  }
+
+  function type() {
+    const phrase = phrases[i];
+
+    if (!deleting) {
+      j++;
+      el.textContent = phrase.substring(0, j);
+      if (j === phrase.length) {
+        deleting = true;
+        setTimeout(type, 1200);
+        return;
+      }
+    } else {
+      j--;
+      el.textContent = phrase.substring(0, j);
+      if (j === 0) {
+        deleting = false;
+        i = (i + 1) % phrases.length;
+        setTimeout(type, 200);
+        return;
+      }
+    }
+
+    const delay = deleting ? 40 : 75;
+    setTimeout(type, delay);
+  }
+
+  setTimeout(type, 600);
+}
+
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 60, behavior: 'smooth' });
+      }
+    });
+  });
+}
+
+function setYear() {
+  const y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+}
+
+function initialize() {
+  initTypingAnimation();
+  initSmoothScroll();
+  setYear();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initialize);
+} else {
+  initialize();
+}
+</script>
+</body>
+</html>
