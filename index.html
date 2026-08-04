@@ -447,6 +447,25 @@
       font-size: var(--meta-size);
     }
 
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: var(--meta-size);
+    }
+
+    .project-links a {
+      color: var(--accent-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-links a:hover {
+      color: var(--accent-hover);
+      border-color: var(--accent);
+    }
+
 
     .tech { transition: color 120ms ease; }
     .tech-rust { color: #c77b65; }
@@ -692,6 +711,33 @@
       font-size: 0.66rem;
     }
 
+    @media (min-width: 821px) {
+      .sidebar-inner {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+      }
+    }
+
+    @media (min-width: 821px) and (max-height: 700px) {
+      .sidebar-inner {
+        padding-top: 18px;
+        padding-bottom: 14px;
+      }
+
+      .site-role {
+        margin-bottom: 18px;
+      }
+
+      .nav-list {
+        margin-bottom: 16px;
+      }
+
+      .now-playing {
+        padding-top: 12px;
+      }
+    }
+
     @media (max-width: 820px) {
       .sidebar {
         position: static;
@@ -707,8 +753,7 @@
 
       .site-role,
       .nav-label,
-      .sidebar-spacer,
-      .now-playing {
+      .sidebar-spacer {
         display: none;
       }
 
@@ -726,6 +771,35 @@
       .nav-list a {
         padding: 0;
         font-size: 0.75rem;
+      }
+
+      .now-playing {
+        margin-top: 11px;
+        padding-top: 9px;
+      }
+
+      .now-playing-label,
+      .now-playing-art {
+        display: none !important;
+      }
+
+      .now-playing-row {
+        gap: 7px;
+      }
+
+      .now-playing-row::before {
+        width: 6px;
+        height: 6px;
+        flex: 0 0 auto;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+        content: "";
+      }
+
+      .now-playing a {
+        white-space: nowrap;
+        font-size: 0.72rem;
       }
 
       .page {
@@ -874,6 +948,7 @@
 
         <div class="hero-links">
           <a href="#projects">Selected projects ↓</a>
+          <a href="Trevor_Vorhees_Developer_Resume.pdf" download>Résumé PDF ↓</a>
           <a href="https://github.com/v-t-r-gg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="mailto:trevorvorhees@gmail.com">Email</a>
         </div>
@@ -908,6 +983,9 @@
                 testing, and recovery from conflicting disk state.
               </p>
               <div class="tech-line"><span class="tech tech-rust">Rust</span> · <span class="tech tech-react">React</span> · <span class="tech tech-tauri">Tauri</span> · <span class="tech tech-http">HTTP</span> · <span class="tech tech-mcp">MCP</span> · <span class="tech tech-test">Vitest</span> · <span class="tech tech-actions">GitHub Actions</span></div>
+              <div class="project-links">
+                <a href="https://github.com/v-t-r-gg/Moraine" target="_blank" rel="noopener noreferrer">Source ↗</a>
+              </div>
 
               <div class="terminal-example" aria-label="Moraine CLI example">
                 <div class="terminal-title">moraine_core::run_record</div>
@@ -948,6 +1026,9 @@
                 behind Caddy.
               </p>
               <div class="tech-line"><span class="tech tech-js">JavaScript</span> · <span class="tech tech-node">Node.js</span> · <span class="tech tech-postgres">PostgreSQL</span> · <span class="tech tech-websocket">WebSockets</span> · <span class="tech tech-caddy">Caddy</span> · <span class="tech tech-azura">AzuraCast</span></div>
+              <div class="project-links">
+                <a href="https://tbone.zone/" target="_blank" rel="noopener noreferrer">Live site ↗</a>
+              </div>
             </div>
           </article>
 
@@ -970,6 +1051,9 @@
                 active audio element.
               </p>
               <div class="tech-line"><span class="tech tech-js">JavaScript</span> · <span class="tech tech-css">CSS</span> · <span class="tech tech-webaudio">Web Audio API</span> · <span class="tech tech-icecast">Icecast/AzuraCast</span></div>
+              <div class="project-links">
+                <a href="https://github.com/v-t-r-gg/js-internet-radio-player" target="_blank" rel="noopener noreferrer">Source ↗</a>
+              </div>
             </div>
           </article>
 
@@ -991,6 +1075,9 @@
                 complete-state validation, and transactional restore with automatic rollback.
               </p>
               <div class="tech-line"><span class="tech tech-python">Python</span> · <span class="tech tech-typer">Typer</span> · <span class="tech tech-pydantic">Pydantic</span> · <span class="tech tech-test">Pytest</span> · <span class="tech tech-mypy">mypy</span> · <span class="tech tech-ruff">Ruff</span> · <span class="tech tech-git">Git</span></div>
+              <div class="project-links">
+                <a href="https://github.com/v-t-r-gg/self-nomad" target="_blank" rel="noopener noreferrer">Source ↗</a>
+              </div>
             </div>
           </article>
 
@@ -1012,6 +1099,9 @@
                 a React/Tauri desktop interface.
               </p>
               <div class="tech-line"><span class="tech tech-rust">Rust</span> · <span class="tech tech-sqlite">SQLite</span> · <span class="tech tech-react">React</span> · <span class="tech tech-tauri">Tauri</span> · <span class="tech tech-mcp">MCP</span> · <span class="tech tech-data">Transactional data</span></div>
+              <div class="project-links">
+                <a href="https://github.com/v-t-r-gg/rowvai" target="_blank" rel="noopener noreferrer">Source ↗</a>
+              </div>
             </div>
           </article>
         </div>
@@ -1020,7 +1110,7 @@
       <section class="section" id="work">
         <div class="section-heading">
           <h2>Other work</h2>
-          <p>Smaller projects and infrastructure that add context without competing with the main work.</p>
+          <p>Applied automation, infrastructure, and media tooling.</p>
         </div>
 
         <div class="compact-list">
@@ -1041,12 +1131,9 @@
             <div>
               <h3 class="compact-title">Homelab</h3>
               <p>
-                A small role-split, multi-host lab built for services I actually use. A low-power Debian
-                ingress node serves the public radio stack behind Caddy; a dual-Xeon Arch node keeps local
-                LLM inference and media storage private; OpenWrt manages an IPv6-first edge under
-                Starlink/CGNAT constraints. Public radio paths are explicitly allowlisted, while private
-                admin, monitoring, and AI services use internal DNS and mutual TLS. The environment is
-                documented as a lightweight CMDB with recovery notes and post-incident fixes.
+                Operate a role-split homelab with Debian and Arch Linux hosts, Caddy ingress,
+                OpenWrt networking, local LLM inference, media storage, internal DNS, mutual TLS,
+                monitoring, and documented recovery procedures.
               </p>
             </div>
           </article>
