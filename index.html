@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en" data-now-playing-api="https://tbonezone.duckdns.org/api/nowplaying/tbonezone" data-now-playing-art="https://tbonezone.duckdns.org/api/nowplaying/tbonezone/art">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Trevor Vorhees | Software &amp; Systems Engineer</title>
+  <meta
+    name="description"
+    content="Software Engineer specializing in Systems, Developer Tooling, and Backend Systems. Building tested backend systems, local daemons, CLI utilities, and operational data pipelines in Rust, Python, C, and SQL."
+  >
+  <meta property="og:title" content="Trevor Vorhees | Software &amp; Systems Engineer">
+  <meta property="og:description" content="Software Engineer specializing in Systems, Developer Tools &amp; Backend. Upstream Linux kernel contributor, local daemons, and operational automation in Rust, Python, C, and SQL.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://v-t-r-gg.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Trevor Vorhees | Software &amp; Systems Engineer">
+  <meta name="twitter:description" content="Software Engineer specializing in Systems, Developer Tools &amp; Backend. Upstream Linux kernel contributor, local daemons, and operational automation.">
+  <meta name="theme-color" content="#151412">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --bg: #151412;
+      --sidebar: #0e0d0c;
+      --surface: #1b1917;
+      --surface-hover: #211e1b;
+      --text: #d8d2ca;
+      --text-strong: #f1ece5;
+      --muted: #a79e95;
+      --faint: #686058;
+      --border: #2d2925;
+      --accent: #c66f3d;
+      --accent-hover: #e08a53;
+      --accent-muted: #b9663b;
+      --accent-soft: rgba(198, 111, 61, 0.14);
+      --success: #8fa972;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --sidebar-width: 248px;
+      --content-width: 900px;
+      --item-title-size: 1rem;
+      --meta-size: 0.76rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--text-strong);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    ::selection {
+      color: var(--text-strong);
+      background: rgba(198, 111, 61, 0.28);
+    }
+
+    .mono,
+    code,
+    pre {
+      font-family: var(--mono);
+    }
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-width);
+      border-right: 1px solid var(--border);
+      background: var(--sidebar);
+    }
+
+    .sidebar-inner {
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      padding: 28px 22px 22px;
+    }
+
+    .site-name {
+      margin-bottom: 3px;
+      color: var(--text-strong);
+      font-family: var(--mono);
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .site-role {
+      margin-bottom: 34px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .nav-label {
+      margin: 0 0 8px;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 3px;
+      margin: 0 0 28px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 5px 8px;
+      border-radius: 4px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition:
+        color 120ms ease,
+        background 120ms ease;
+    }
+
+    .nav-list a:hover {
+      color: var(--accent);
+      background: var(--surface);
+    }
+
+    .sidebar-spacer {
+      flex: 1;
+    }
+
+    .now-playing {
+      padding-top: 17px;
+      border-top: 1px solid var(--border);
+    }
+
+    .now-playing-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .now-playing a {
+      display: block;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      text-overflow: ellipsis;
+    }
+
+    .now-playing-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .now-playing-row a {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .now-playing-art {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      object-fit: cover;
+    }
+
+    .now-playing-art.is-visible {
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      margin-left: var(--sidebar-width);
+    }
+
+    .content {
+      width: min(100% - 48px, var(--content-width));
+      margin: 0 auto;
+      padding: 72px 0 46px;
+    }
+
+    .hero {
+      padding: 30px 0 78px;
+    }
+
+    .hero-kicker {
+      margin: 0 0 14px;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .hero-kicker .availability {
+      color: var(--muted);
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--text-strong);
+      font-family: var(--mono);
+    }
+
+    h1 {
+      max-width: 740px;
+      margin: 0;
+      font-size: clamp(2.65rem, 7vw, 5.2rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.065em;
+    }
+
+    .career-transition {
+      margin: 25px 0 34px;
+      font-family: var(--mono);
+    }
+
+    .career-window {
+      position: relative;
+      min-height: 1.55em;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+
+    .career-title {
+      position: absolute;
+      inset: 0 auto auto 0;
+      max-width: 100%;
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 430ms ease,
+        transform 430ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .career-title.is-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .career-title.is-leaving {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+
+    .career-title.current {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .career-title.current::after {
+      position: absolute;
+      right: 0;
+      bottom: -4px;
+      left: 0;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 520ms ease 240ms;
+      content: "";
+    }
+
+    .career-title.current.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .intro {
+      max-width: 700px;
+      color: #c5beb5;
+      font-size: 1.05rem;
+    }
+
+    .intro p {
+      margin: 0 0 16px;
+    }
+
+    .hero-subheadline {
+      color: var(--text-strong);
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.55;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 27px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .hero-links a {
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-links a:hover {
+      color: var(--text-strong);
+      border-color: var(--accent);
+    }
+
+    .section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-heading p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .project-list {
+      display: grid;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 28px;
+      padding: 27px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .project:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .project-meta {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: var(--meta-size);
+      line-height: 1.55;
+    }
+
+    .project-meta .status {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .project h3,
+    .compact-title,
+    .stack-col dt {
+      margin: 0 0 8px;
+      color: var(--accent-muted);
+      font-family: var(--mono);
+      font-size: var(--item-title-size);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .project h3 a,
+    .compact-title a {
+      color: var(--accent-muted);
+      border-bottom: 1px solid transparent;
+    }
+
+    .project h3 a:hover,
+    .compact-title a:hover {
+      color: var(--accent-hover);
+      border-color: var(--accent);
+    }
+
+    .project p,
+    .compact-item p {
+      margin: 0;
+      color: #c0b8ae;
+      font-size: 1rem;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-family: var(--mono);
+      font-size: var(--meta-size);
+      color: var(--muted);
+    }
+
+    .project-links a {
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+    }
+
+    .project-links a:hover {
+      color: var(--accent-hover);
+      border-color: var(--accent);
+    }
+
+    .tech-line {
+      margin-top: 11px;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: var(--meta-size);
+    }
+
+    .tech { transition: color 120ms ease; }
+    .tech-rust { color: #c77b65; }
+    .tech-c { color: #7eaad4; }
+    .tech-kernel { color: #d69864; }
+    .tech-react { color: #79a9b2; }
+    .tech-tauri { color: #a49b68; }
+    .tech-http { color: #b39779; }
+    .tech-mcp { color: #9f8f80; }
+    .tech-test { color: #8ca174; }
+    .tech-actions { color: #7596b0; }
+    .tech-js { color: #c0a451; }
+    .tech-node { color: #7f9f70; }
+    .tech-postgres { color: #7896ad; }
+    .tech-websocket { color: #8298a5; }
+    .tech-caddy { color: #70a494; }
+    .tech-azura { color: #b07b71; }
+    .tech-python { color: #7596b0; }
+    .tech-typer { color: #a68aa5; }
+    .tech-pydantic { color: #bd7776; }
+    .tech-mypy { color: #8c96aa; }
+    .tech-ruff { color: #b4a05b; }
+    .tech-git { color: #c47a5b; }
+    .tech-sqlite { color: #8195a5; }
+    .tech-data { color: #a08f7d; }
+    .tech-typescript { color: #7e9db5; }
+    .tech-html { color: #ba7256; }
+    .tech-css { color: #738fac; }
+    .tech-vite { color: #a48daf; }
+    .tech-sql { color: #9a8d76; }
+    .tech-vba { color: #6f9879; }
+    .tech-docker { color: #729ab7; }
+    .tech-linux { color: #b8a267; }
+    .tech-openwrt { color: #78958c; }
+    .tech-webaudio { color: #a6819d; }
+    .tech-icecast { color: #9f7e70; }
+
+    .terminal-example {
+      margin-top: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #171717;
+    }
+
+    .terminal-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+    }
+
+    .terminal-title::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--success);
+      content: "";
+    }
+
+    .terminal-example pre {
+      margin: 0;
+      overflow-x: auto;
+      padding: 13px 15px;
+      color: #c5c8c6;
+      font-size: 0.76rem;
+      line-height: 1.62;
+      white-space: pre;
+    }
+
+    .prompt {
+      color: var(--success);
+    }
+
+    .diff-add {
+      color: #8fa972;
+    }
+
+    .json-key {
+      color: #d28a61;
+    }
+
+    .json-string {
+      color: #d4b783;
+    }
+
+    .json-number {
+      color: #8abeb7;
+    }
+
+    .compact-list {
+      display: grid;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .compact-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 28px;
+      padding: 27px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .compact-item:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .compact-meta {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: var(--meta-size);
+      line-height: 1.55;
+    }
+
+    .stack {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .stack-col {
+      min-width: 0;
+    }
+
+    .stack-col dt {
+      margin-bottom: 12px;
+    }
+
+    .stack-col dd {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stack-col dd ul {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stack-col dd li {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+
+    .education-block {
+      margin-top: 34px;
+    }
+
+    .education-block .section-heading {
+      margin-bottom: 22px;
+    }
+
+    details {
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    summary {
+      padding: 15px 0;
+      color: var(--text-strong);
+      font-family: var(--mono);
+      font-size: var(--meta-size);
+      cursor: pointer;
+    }
+
+    .training {
+      margin: 0;
+      padding: 0;
+      color: var(--muted);
+      font-size: var(--meta-size);
+      list-style: none;
+    }
+
+    .training-groups {
+      display: grid;
+      gap: 18px;
+      padding: 2px 0 7px;
+    }
+
+    .training-group h4 {
+      margin: 0 0 5px;
+      color: var(--accent-muted);
+      font-family: var(--mono);
+      font-size: var(--meta-size);
+      font-weight: 500;
+    }
+
+    .training-group p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--meta-size);
+    }
+
+    .training-group a {
+      color: #b9aea3;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .training-group a:hover {
+      color: var(--text-strong);
+      border-color: var(--accent);
+    }
+
+    .contact {
+      padding-bottom: 70px;
+    }
+
+    .contact p {
+      max-width: 620px;
+      margin: 0 0 17px;
+      color: #c0b8ae;
+      font-size: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 18px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+
+    .contact-links a {
+      color: var(--accent);
+    }
+
+    .contact-links a:hover {
+      color: var(--accent-hover);
+    }
+
+    footer {
+      padding-top: 25px;
+      border-top: 1px solid var(--border);
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        position: static;
+        width: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .sidebar-inner {
+        height: auto;
+        padding: 16px 20px;
+      }
+
+      .site-role,
+      .nav-label,
+      .sidebar-spacer,
+      .now-playing {
+        display: none;
+      }
+
+      .site-name {
+        margin: 0 0 10px;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        margin: 0;
+      }
+
+      .nav-list a {
+        padding: 0;
+        font-size: 0.75rem;
+      }
+
+      .page {
+        margin-left: 0;
+      }
+
+      .content {
+        width: min(100% - 34px, var(--content-width));
+        padding-top: 45px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero {
+        padding: 15px 0 58px;
+      }
+
+      .career-window {
+        min-height: 3.05em;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .section-heading,
+      .project,
+      .compact-item {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .section-heading {
+        margin-bottom: 27px;
+      }
+
+      .project,
+      .compact-item {
+        gap: 12px;
+      }
+
+      .project-meta,
+      .compact-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+
+      .project-meta .status {
+        margin: 0;
+      }
+
+      .stack {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stack {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .career-title {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <a class="site-name" href="#about">Trevor Vorhees</a>
+      <div class="site-role">systems · devtools · backend</div>
+
+      <p class="nav-label">Page</p>
+      <ul class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#work">Other work</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#background">Background</a></li>
+      </ul>
+
+      <p class="nav-label">Links</p>
+      <ul class="nav-list">
+        <li><a href="https://github.com/v-t-r-gg" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/trevor-vorhees/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+        <li><a href="mailto:trevorvorhees@gmail.com">Email</a></li>
+        <li><a href="Trevor_Vorhees_Developer_Resume.pdf" download>Résumé PDF</a></li>
+      </ul>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="now-playing" aria-live="polite">
+        <div class="now-playing-label">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>TBONE.ZONE_radio_NOW_PLAYING</span>
+        </div>
+        <div class="now-playing-row">
+          <img id="now-playing-art" class="now-playing-art" alt="" width="42" height="42">
+          <a
+            id="now-playing-value"
+            href="https://tbone.zone/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Open the live player ↗</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="page">
+    <div class="content">
+      <header class="hero" id="about">
+        <p class="hero-kicker">Muncie, Indiana · <span class="availability">open to systems &amp; backend roles</span></p>
+        <h1>Trevor Reece Vorhees</h1>
+
+        <div
+          class="career-transition"
+          aria-label="Career progression: Commercial Driver (CDL-A), then Production Control &amp; Logistics Analyst, now Software Engineer"
+        >
+          <div class="career-window" aria-hidden="true">
+            <span class="career-title">Commercial Driver (CDL-A)</span>
+            <span class="career-title">Production Control &amp; Logistics Analyst</span>
+            <span class="career-title current is-active">Software Engineer</span>
+          </div>
+        </div>
+
+        <div class="intro">
+          <p class="hero-subheadline">
+            Software Engineer | Systems, Developer Tools &amp; Backend<br>
+            Building tested backend systems, local daemons, CLI utilities, and operational data pipelines in Rust, Python, C, and SQL.
+          </p>
+          <p>
+            I’m Trevor. I used to drive semi trucks. Now I build software.
+          </p>
+          <p>
+            I focus on low-level correctness, robust state machines, and practical developer ergonomics. My work spans upstream Linux kernel driver fixes in the ALSA subsystem, local-first execution engines with cryptographic provenance (<a href="https://github.com/v-t-r-gg/Moraine" target="_blank" rel="noopener noreferrer">Moraine</a>), and cross-environment runtime configuration CLIs (<a href="https://github.com/v-t-r-gg/self-nomad" target="_blank" rel="noopener noreferrer">self-nomad</a>).
+          </p>
+          <p>
+            Before engineering software full-time, I worked in production control and logistics at Inteva Products, where I built SQL and Excel/VBA automation that cut daily scheduling time by ~2 hours across a 30-person plant operation. Prior to that, I spent six years as a commercial CDL-A driver maintaining a multi-year zero-incident safety record in heavy transportation.
+          </p>
+          <p>
+            I also build and operate independent real-time web infrastructure, including <a href="https://tbone.zone" target="_blank" rel="noopener noreferrer">tbone.zone</a> (a personal art project and live media platform), hosted on self-managed Linux virtual server infrastructure with reverse proxying and automated TLS via Caddy.
+          </p>
+        </div>
+
+        <div class="hero-links">
+          <a href="#projects">Selected projects ↓</a>
+          <a href="https://github.com/v-t-r-gg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/trevor-vorhees/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="mailto:trevorvorhees@gmail.com">Email</a>
+          <a href="Trevor_Vorhees_Developer_Resume.pdf" download>Résumé PDF ↓</a>
+        </div>
+      </header>
+
+      <section class="section" id="projects">
+        <div class="section-heading">
+          <h2>Selected projects</h2>
+          <p>
+            Upstream systems contributions, developer tooling, and production infrastructure.
+          </p>
+        </div>
+
+        <div class="project-list">
+          <article class="project">
+            <div class="project-meta">
+              <span class="status">Kernel / C</span>
+              <span>2026</span>
+            </div>
+            <div>
+              <h3>
+                <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=21e958c4fd92d63139039430c246613505480689" target="_blank" rel="noopener noreferrer">
+                  Upstream Linux Kernel (ALSA Audio Subsystem) ↗
+                </a>
+              </h3>
+              <p>
+                Diagnosed a driver initialization failure in <code>sound/usb/quirks-table.h</code> where unpopulated rate tables caused ALSA’s <code>find_format()</code> helper to reject all sample rates for PreSonus AudioBox USB interfaces. Defined discrete 44.1&nbsp;kHz and 48&nbsp;kHz rate tables with 24-bit depth specifications across duplex interfaces, restoring PCM capture and playback. Patch signed off by ALSA maintainer Takashi Iwai and Linux stable maintainer Greg Kroah-Hartman; merged and backported to the 7.2-stable tree.
+              </p>
+              <div class="project-links">
+                <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=21e958c4fd92d63139039430c246613505480689" target="_blank" rel="noopener noreferrer">git.kernel.org commit ↗</a>
+                <span>·</span>
+                <a href="https://patch.msgid.link/20260811-audiobox-usb-fix-v1-1-13c8b7f071ea@proton.me" target="_blank" rel="noopener noreferrer">LKML Patch Discussion ↗</a>
+              </div>
+              <div class="tech-line">
+                <span class="tech tech-c">C</span> ·
+                <span class="tech tech-linux">Linux Driver Architecture</span> ·
+                <span class="tech tech-kernel">ALSA Subsystem</span> ·
+                <span class="tech tech-git">Kernel Patch Workflow</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-meta">
+              <span class="status">Flagship</span>
+              <span>2025—present</span>
+            </div>
+            <div>
+              <h3>
+                <a href="https://github.com/v-t-r-gg/Moraine" target="_blank" rel="noopener noreferrer">
+                  Moraine — Rust Developer Engine &amp; Local MCP Server ↗
+                </a>
+              </h3>
+              <p>
+                Local engine and MCP server built in Rust to capture, serialize, and store structured AI coding-agent execution history beside target git repositories. Implemented an append-only provenance storage model supporting cryptographic integrity checks, history redaction, and deterministic, idempotent resume operations. Built a lightweight Tauri/React desktop UI communicating via a local HTTP daemon; configured multi-platform GitHub Actions enforcing zero-warning Clippy lints, formatting, and Cargo test suites.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/v-t-r-gg/Moraine" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+              </div>
+              <div class="tech-line">
+                <span class="tech tech-rust">Rust</span> ·
+                <span class="tech tech-tauri">Tauri</span> ·
+                <span class="tech tech-react">React</span> ·
+                <span class="tech tech-mcp">Model Context Protocol (MCP)</span> ·
+                <span class="tech tech-test">Cargo Test</span> ·
+                <span class="tech tech-actions">GitHub Actions</span>
+              </div>
+
+              <div class="terminal-example" aria-label="Moraine CLI example">
+                <div class="terminal-title">moraine_core::run_record</div>
+<pre><span class="prompt">$</span> moraine run start \
+  --objective "Review a migration" \
+  --idempotency-key "portfolio-demo" \
+  --json
+
+<span class="prompt">$</span> cat checkpoint.json
+{
+  <span class="json-key">"summary"</span>: <span class="json-string">"Validated provenance log"</span>,
+  <span class="json-key">"actions"</span>: [<span class="json-string">"Ran the test suite"</span>],
+  <span class="json-key">"evidence"</span>: [{
+    <span class="json-key">"kind"</span>: <span class="json-string">"command_result"</span>,
+    <span class="json-key">"command"</span>: <span class="json-string">"cargo test --all"</span>,
+    <span class="json-key">"exitCode"</span>: <span class="json-number">0</span>
+  }]
+}</pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-meta">
+              <span class="status">Python CLI</span>
+              <span>2025—present</span>
+            </div>
+            <div>
+              <h3>
+                <a href="https://github.com/v-t-r-gg/self-nomad" target="_blank" rel="noopener noreferrer">
+                  self-nomad — Python CLI &amp; Runtime Configuration Engine ↗
+                </a>
+              </h3>
+              <p>
+                Packaged Python CLI utility that validates, serializes, and transfers agent runtime configurations and skill artifacts across isolated environments. Built atomic write operations with automated transactional rollbacks, symlink traversal constraints, and SHA-256 state verification to prevent corrupted restores. Maintained CI matrix across Python 3.11–3.13 enforcing strict mypy typing, Ruff linting, and Pytest coverage.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/v-t-r-gg/self-nomad" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+              </div>
+              <div class="tech-line">
+                <span class="tech tech-python">Python</span> ·
+                <span class="tech tech-typer">Typer</span> ·
+                <span class="tech tech-pydantic">Pydantic</span> ·
+                <span class="tech tech-test">Pytest</span> ·
+                <span class="tech tech-mypy">Strict Mypy</span> ·
+                <span class="tech tech-ruff">Ruff</span> ·
+                <span class="tech tech-actions">GitHub Actions</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-meta">
+              <span class="status">Enterprise Systems</span>
+              <span>2025—2026</span>
+            </div>
+            <div>
+              <h3>
+                Inteva Products ERP Trailer Allocation Engine
+              </h3>
+              <p>
+                Engineered an automated trailer-planning and material-scheduling system integrating Plex ERP data, cutting daily manual scheduling time by ~2 hours. Wrote SQL queries and operational dashboards tracking production velocity and staging workflows across a 30-person plant operation.
+              </p>
+              <div class="tech-line">
+                <span class="tech tech-sql">SQL</span> ·
+                <span class="tech tech-vba">Excel/VBA</span> ·
+                <span class="tech tech-data">Plex ERP</span> ·
+                <span class="tech tech-test">Process Automation</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-meta">
+              <span class="status">Live</span>
+              <span>2025—present</span>
+            </div>
+            <div>
+              <h3>
+                <a href="https://tbone.zone/" target="_blank" rel="noopener noreferrer">
+                  tbone.zone — Live Full-Stack Streaming Platform ↗
+                </a>
+              </h3>
+              <p>
+                Built and operate an independent personal art project and live media platform delivering continuous audio streams, real-time track metadata over WebSockets, and persistent listener interactions. Hosted on self-managed Linux virtual server infrastructure with reverse proxying and automated TLS configuration via Caddy.
+              </p>
+              <div class="project-links">
+                <a href="https://tbone.zone/" target="_blank" rel="noopener noreferrer">Live Site (tbone.zone) ↗</a>
+              </div>
+              <div class="tech-line">
+                <span class="tech tech-js">JavaScript</span> ·
+                <span class="tech tech-node">Node.js</span> ·
+                <span class="tech tech-postgres">PostgreSQL</span> ·
+                <span class="tech tech-websocket">WebSockets</span> ·
+                <span class="tech tech-caddy">Caddy</span> ·
+                <span class="tech tech-linux">Linux</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="work">
+        <div class="section-heading">
+          <h2>Other work</h2>
+          <p>Additional systems, reusable components, and infrastructure projects.</p>
+        </div>
+
+        <div class="compact-list">
+          <article class="compact-item">
+            <div class="compact-meta">reusable component · 2026</div>
+            <div>
+              <h3 class="compact-title">
+                <a href="https://github.com/v-t-r-gg/js-internet-radio-player" target="_blank" rel="noopener noreferrer">
+                  js-internet-radio-player ↗
+                </a>
+              </h3>
+              <p>
+                A zero-build browser audio client for live Icecast and AzuraCast streams. Features live-edge rejoining after pause, automated stall recovery, now-playing metadata synchronization, optional Web Audio visualization, and clean DOM re-binding across client-side page transitions.
+              </p>
+            </div>
+          </article>
+
+          <article class="compact-item">
+            <div class="compact-meta">infrastructure</div>
+            <div>
+              <h3 class="compact-title">Self-Hosted Infrastructure</h3>
+              <p>
+                Multi-host Linux server environment built for reliable continuous service. A dedicated ingress node terminates public HTTPS and proxies media streams via Caddy; private compute nodes host local inference workloads and storage. Public endpoints are strictly isolated from private management daemons via internal DNS and mutual TLS, documented with operational runbooks and post-incident recovery notes.
+              </p>
+            </div>
+          </article>
+
+          <article class="compact-item">
+            <div class="compact-meta">local-first runtime</div>
+            <div>
+              <h3 class="compact-title">
+                <a href="https://github.com/v-t-r-gg/rowvai" target="_blank" rel="noopener noreferrer">
+                  RowvAI ↗
+                </a>
+              </h3>
+              <p>
+                A local-first, model-neutral CRM runtime with portable SQLite workspaces. Features versioned schema migrations, semantic record operations, previews, actor attribution, optimistic concurrency checks, idempotency, and append-only audit histories through a Tauri/React desktop interface.
+              </p>
+            </div>
+          </article>
+
+          <article class="compact-item">
+            <div class="compact-meta">open source packaging</div>
+            <div>
+              <h3 class="compact-title">
+                <a href="https://github.com/omacom/omarchy" target="_blank" rel="noopener noreferrer">
+                  omacom/omarchy ↗
+                </a>
+              </h3>
+              <p>
+                Contributed upstream packaging definitions across two pull requests for the Omarchy Linux distribution ecosystem, maintaining package recipes, verifying build artifact dependencies, and ensuring installation spec parity across desktop toolsets.
+              </p>
+            </div>
+          </article>
+
+          <article class="compact-item">
+            <div class="compact-meta">Python service</div>
+            <div>
+              <h3 class="compact-title">
+                <a href="https://github.com/v-t-r-gg/discord-python-bot" target="_blank" rel="noopener noreferrer">
+                  discord-python-bot ↗
+                </a>
+              </h3>
+              <p>
+                Daemon that streams live Icecast/AzuraCast audio into Discord voice channels with asynchronous ICY metadata tracking, dynamic presence updates, paginated track histories, and automatic timeout handling.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="stack">
+        <div class="section-heading">
+          <h2>Working stack</h2>
+          <p>Languages, systems tooling, reliability primitives, and operations used across the projects above.</p>
+        </div>
+
+        <dl class="stack">
+          <div class="stack-col">
+            <dt>Languages</dt>
+            <dd>
+              <ul>
+                <li><span class="tech tech-rust">Rust</span></li>
+                <li><span class="tech tech-python">Python</span></li>
+                <li><span class="tech tech-c">C</span></li>
+                <li><span class="tech tech-sql">SQL</span></li>
+                <li><span class="tech tech-typescript">TypeScript</span></li>
+                <li><span class="tech tech-js">JavaScript</span></li>
+                <li><span class="tech tech-vba">VBA</span></li>
+              </ul>
+            </dd>
+          </div>
+          <div class="stack-col">
+            <dt>Systems &amp; DevTools</dt>
+            <dd>
+              <ul>
+                <li><span class="tech tech-linux">Linux (ALSA, Kernel Patch)</span></li>
+                <li><span class="tech tech-tauri">Tauri</span></li>
+                <li><span class="tech tech-http">REST APIs</span></li>
+                <li><span class="tech tech-websocket">WebSockets</span></li>
+                <li><span class="tech tech-mcp">Model Context Protocol (MCP)</span></li>
+                <li><span class="tech tech-git">Git</span></li>
+              </ul>
+            </dd>
+          </div>
+          <div class="stack-col">
+            <dt>Reliability &amp; Data</dt>
+            <dd>
+              <ul>
+                <li>Idempotency</li>
+                <li>Atomic File Operations</li>
+                <li><span class="tech tech-postgres">PostgreSQL</span></li>
+                <li><span class="tech tech-sqlite">SQLite</span></li>
+                <li><span class="tech tech-pydantic">Pydantic</span></li>
+                <li>Schema Migrations</li>
+                <li>Transactional Workflows</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="stack-col">
+            <dt>DevOps &amp; Testing</dt>
+            <dd>
+              <ul>
+                <li><span class="tech tech-linux">Linux</span></li>
+                <li><span class="tech tech-docker">Docker</span></li>
+                <li><span class="tech tech-caddy">Caddy</span></li>
+                <li><span class="tech tech-actions">GitHub Actions (CI/CD)</span></li>
+                <li><span class="tech tech-test">Pytest &amp; Cargo Test</span></li>
+                <li><span class="tech tech-mypy">Strict Mypy</span></li>
+                <li><span class="tech tech-ruff">Ruff</span></li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section" id="background">
+        <div class="section-heading">
+          <h2>Background</h2>
+          <p>Professional experience and continuous education.</p>
+        </div>
+
+        <div class="compact-list">
+          <article class="compact-item">
+            <div class="compact-meta">2025—2026 · full-time</div>
+            <div>
+              <h3 class="compact-title">Inteva Products</h3>
+              <p>
+                <strong>Production Control &amp; Logistics Analyst</strong>. Engineered an automated trailer-planning and material-scheduling system integrating Plex ERP data, cutting daily manual scheduling time by ~2 hours. Wrote SQL queries and operational dashboards tracking production velocity and staging workflows across a 30-person plant operation.
+              </p>
+            </div>
+          </article>
+
+          <article class="compact-item">
+            <div class="compact-meta">2020—present</div>
+            <div>
+              <h3 class="compact-title">Freelance Technical Services</h3>
+              <p>
+                <strong>Web &amp; Software Developer</strong>. Deliver technical solutions, web applications, local daemons, and media services while managing Linux server infrastructure, automated TLS, and CI pipelines.
+              </p>
+            </div>
+          </article>
+
+          <article class="compact-item">
+            <div class="compact-meta">2019—2025</div>
+            <div>
+              <h3 class="compact-title">G&amp;G Oil Company &amp; PepsiCo</h3>
+              <p>
+                <strong>Commercial Driver (CDL-A)</strong>. Maintained a multi-year zero-incident safety record in heavy commercial transportation and hazardous materials under strict federal DOT regulations; mentored incoming drivers.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="education-block">
+          <div class="section-heading">
+            <h2>Education</h2>
+            <p>Conferred degree and concurrent academic computer science studies.</p>
+          </div>
+
+          <div class="compact-list">
+            <article class="compact-item">
+              <div class="compact-meta">Conferred 2022</div>
+              <div>
+                <h3 class="compact-title">Ivy Tech Community College</h3>
+                <p>Associate of Applied Science</p>
+              </div>
+            </article>
+            <article class="compact-item">
+              <div class="compact-meta">Concurrent</div>
+              <div>
+                <h3 class="compact-title">University of the People</h3>
+                <p>Bachelor of Science in Computer Science (Online, Concurrent with Full-Time Work)</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <details>
+          <summary>Selected courses, curricula, documentation, and technical reference</summary>
+          <div class="training-groups">
+            <div class="training-group">
+              <h4>Low-Level Systems, Linux Kernel &amp; Concurrency</h4>
+              <p>
+                ALSA PCM driver lifecycle, USB audio quirks architecture, and LKML patch submission workflows (<a href="https://www.kernel.org/doc/html/latest/" target="_blank" rel="noopener noreferrer">Linux Kernel documentation</a>). Rust systems engineering: memory safety models, zero-cost abstractions, unsafe boundaries (<a href="https://doc.rust-lang.org/nomicon/" target="_blank" rel="noopener noreferrer">The Rustonomicon</a>), standard-library internals, and <a href="https://tauri.app/start/" target="_blank" rel="noopener noreferrer">Tauri</a> IPC architecture.
+              </p>
+            </div>
+            <div class="training-group">
+              <h4>Developer Tooling, State Machines &amp; Compilers</h4>
+              <p>
+                Unix design heuristics and POSIX CLI patterns (deterministic exits, idempotency keys, atomic tempfile-to-rename writes). Type theory and schema verification in Python (<a href="https://docs.pydantic.dev/" target="_blank" rel="noopener noreferrer">Pydantic v2 core</a>, strict <a href="https://mypy.readthedocs.io/" target="_blank" rel="noopener noreferrer">mypy</a> type checking, AST linting with Ruff), and the <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">Model Context Protocol (MCP)</a> specification for local agents.
+              </p>
+            </div>
+            <div class="training-group">
+              <h4>Data Integrity, Relational Theory &amp; Operations</h4>
+              <p>
+                ACID transaction boundaries, SQLite WAL mode, relational schema migrations, and indexing strategies (<a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener noreferrer">PostgreSQL documentation</a>). Cryptographic hashing (SHA-256 state verification) for append-only provenance ledgers, Caddy automated TLS reverse proxies, and CI/CD testing matrices in <a href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer">GitHub Actions</a>.
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="section-heading">
+          <h2>Let’s talk</h2>
+          <p>I build tested systems, learn fast, and care about getting things right. If you’re working on something interesting in systems, backend, or developer tooling, reach out.</p>
+        </div>
+
+        <div class="contact-links">
+          <a href="mailto:trevorvorhees@gmail.com">trevorvorhees@gmail.com</a>
+          <a href="https://github.com/v-t-r-gg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/trevor-vorhees/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="Trevor_Vorhees_Developer_Resume.pdf" download>Résumé PDF</a>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Trevor Reece Vorhees · static HTML/CSS/JS
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    "use strict";
+
+    const root = document.documentElement;
+    const endpoint = root.dataset.nowPlayingApi?.trim();
+    const artEndpoint = root.dataset.nowPlayingArt?.trim();
+    const value = document.getElementById("now-playing-value");
+    const art = document.getElementById("now-playing-art");
+    let lastNowPlayingTrack = null;
+
+    function extractTrack(payload) {
+      if (!payload || typeof payload !== "object") return null;
+
+      const station = Array.isArray(payload) ? payload[0] : payload;
+      const nowPlaying = station?.now_playing ?? station?.nowPlaying ?? station;
+
+      const text =
+        nowPlaying?.song?.text ??
+        nowPlaying?.song?.name ??
+        nowPlaying?.text ??
+        station?.song ??
+        station?.track;
+
+      if (typeof text === "string" && text.trim()) return text.trim();
+
+      const artist =
+        nowPlaying?.song?.artist ??
+        nowPlaying?.artist ??
+        station?.artist;
+
+      const title =
+        nowPlaying?.song?.title ??
+        nowPlaying?.title ??
+        station?.title;
+
+      if (artist && title) return `${artist} — ${title}`;
+      return title ? String(title) : null;
+    }
+
+    async function updateNowPlaying() {
+      if (!endpoint || !value) return;
+
+      try {
+        const response = await fetch(endpoint, {
+          headers: { "Accept": "application/json" },
+          cache: "no-store"
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const track = extractTrack(await response.json());
+        if (track) {
+          value.textContent = `${track} ↗`;
+          // Only cache-bust artwork when the track actually changes.
+          if (art && artEndpoint && track !== lastNowPlayingTrack) {
+            const separator = artEndpoint.includes("?") ? "&" : "?";
+            art.src = `${artEndpoint}${separator}t=${Date.now()}`;
+          }
+          lastNowPlayingTrack = track;
+        }
+      } catch (error) {
+        console.debug("Now-playing endpoint unavailable:", error);
+      }
+    }
+
+    if (art) {
+      art.addEventListener("load", () => art.classList.add("is-visible"));
+      art.addEventListener("error", () => art.classList.remove("is-visible"));
+    }
+
+    function runCareerTransition() {
+      const titles = Array.from(document.querySelectorAll(".career-title"));
+      if (!titles.length) return;
+
+      // Static HTML defaults the last title (Software Engineer) as is-active so
+      // no-JS / scraper / failed-script visitors see the current role, not the first.
+      // Prefer that fallback under reduced motion; otherwise reset to the first title
+      // and play the sequence.
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) {
+        titles.forEach((title, index) => {
+          title.classList.toggle("is-active", index === titles.length - 1);
+          title.classList.remove("is-leaving");
+        });
+        return;
+      }
+
+      titles.forEach((title, index) => {
+        title.classList.toggle("is-active", index === 0);
+        title.classList.remove("is-leaving");
+      });
+
+      const showNext = (currentIndex, delay) => {
+        window.setTimeout(() => {
+          const current = titles[currentIndex];
+          const next = titles[currentIndex + 1];
+          if (!current || !next) return;
+
+          current.classList.remove("is-active");
+          current.classList.add("is-leaving");
+          next.classList.add("is-active");
+        }, delay);
+      };
+
+      showNext(0, 850);
+      showNext(1, 1900);
+    }
+
+    const year = document.getElementById("year");
+    if (year) year.textContent = new Date().getFullYear();
+
+    runCareerTransition();
+
+    updateNowPlaying();
+    if (endpoint) window.setInterval(updateNowPlaying, 15000);
+  </script>
+</body>
+</html>
